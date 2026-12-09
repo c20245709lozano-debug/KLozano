@@ -6,6 +6,21 @@ npm create astro@latest -- --template minimal
 
 > 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
+## Contact form email
+
+The contact form sends messages through [Resend](https://resend.com/). Configure
+these server-side environment variables locally in `.env` and in your hosting
+provider:
+
+- `RESEND_API_KEY`: your Resend API key.
+- `CONTACT_TO_EMAIL`: the inbox where you want to receive contact messages.
+
+The form uses Resend's `onboarding@resend.dev` test sender, which can only send
+to the email address associated with your Resend account. To send to other
+inboxes, you'll need to verify a domain with Resend and use a sender address on
+that domain. After adding or changing the variables in Vercel, redeploy the site
+for the changes to take effect.
+
 ## 🚀 Project Structure
 
 Inside of your Astro project, you'll see the following folders and files:
