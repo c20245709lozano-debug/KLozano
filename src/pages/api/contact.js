@@ -1,4 +1,3 @@
-
 import { Resend } from "resend";
 import { RESEND_API_KEY, CONTACT_TO_EMAIL } from "astro:env/server";
 
@@ -35,12 +34,12 @@ function createContactEmailHtml(name, email, message) {
             <tr>
               <td style="padding:24px;background-color:#ec4899;border-bottom:4px solid #0f172a;">
                 <p style="margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;">Lozano Kim &nbsp; / &nbsp; 06. Contact</p>
-                <h1 style="margin:0;font-size:26px;line-height:1.2;font-weight:900;text-transform:uppercase;">New message received</h1>
+                <h1 style="margin:0;font-size:26px;line-height:1.2;font-weight:900;text-transform:uppercase;">A little note just landed!</h1>
               </td>
             </tr>
             <tr>
               <td style="padding:26px 24px;">
-                <p style="margin:0 0 20px;font-size:13px;font-weight:700;line-height:1.6;">Someone sent a message through your website contact form.</p>
+                <p style="margin:0 0 20px;font-size:13px;font-weight:700;line-height:1.6;">Your inbox just got a little more interesting. ${safeName} dropped you a note.</p>
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                   <tr>
                     <td style="padding:0 0 16px;">
@@ -124,8 +123,8 @@ export async function POST({ request, redirect }) {
             from: "Website Contact <onboarding@resend.dev>",
             to: CONTACT_TO_EMAIL,
             replyTo: email,
-            subject: `New website contact message from ${name}`,
-            text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+            subject: `A little note just landed from ${name}`,
+            text: `Your inbox just got a little more interesting. ${name} dropped you a note.\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
             html: createContactEmailHtml(name, email, message),
         });
 
